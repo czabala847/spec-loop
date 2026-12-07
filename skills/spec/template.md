@@ -131,6 +131,7 @@ Si la feature no introduce datos nuevos, escríbelo explícitamente: _"Esta feat
 - Un supuesto marcado `No verificado` **nunca** se promueve al archivo de memoria del proyecto ni a sus docs como hecho. Se queda aquí, en la spec que lo hizo.
 - Una spec posterior **no hereda** un supuesto de una anterior. O lo vuelve a listar como no verificado, o lo verifica y dice cómo.
 - Toda fila `No verificado` **y** que sostenga el diseño debe decir, en la sección de Riesgos, qué pasa si resulta falsa.
+- Cada dependencia lista también **cómo responde ante un error** (lanza, devuelve vacío, devuelve un objeto con un indicador de éxito…), no solo el caso feliz. Se verifica con una respuesta real; un documento del contrato no cuenta como verificación.
 
 Por qué existe esta sección: una spec la lee meses después alguien (o algo) que no puede distinguir entre "esto lo comprobamos" y "esto lo asumimos", porque la prosa hace que ambos suenen igual de seguros. Esta tabla es esa diferencia, por escrito.
 
@@ -151,8 +152,9 @@ Pasos numerados. Cada paso debe dejar el sistema en un estado **funcional y ejec
 
 **Reglas:**
 
-- Cada paso debe poder commitearse por sí solo: si mueve, reemplaza o empieza a usar algo, ese mismo paso borra el original, agrega los tipos que necesita y desmonta lo que choque con lo nuevo. Un "paso de limpieza" al final es señal de que los anteriores no compilaban.
-- Si un paso cambia o amplía un **contrato compartido** (interfaz, protocolo, tipo exportado, firma pública), lo deja completo de una vez, con todo lo que la spec le va a pedir, y no método por método en pasos sucesivos. Ese mismo paso actualiza **todos** sus implementadores e importadores, también los fakes de test, y los lista en una línea `Consumidores:`. La lista sale de buscar en el repo quién implementa o importa el contrato, no de memoria. Si no hay ninguno fuera de los archivos del paso, la línea se omite.
+- Cada paso debe poder commitearse por sí solo: si mueve, reemplaza o empieza a usar algo, ese mismo paso borra el original, agrega los tipos que necesita y desmonta lo que choque con lo nuevo. Un "paso de limpieza" al final es señal de que los anteriores no compilaban. Si dos pasos tocan el mismo archivo y uno no compila sin el otro, son un solo paso.
+- Si un paso cambia o amplía un **contrato compartido** (interfaz, protocolo, tipo exportado, firma pública, las props de un componente), lo deja completo de una vez, con todo lo que la spec le va a pedir, y no método por método en pasos sucesivos. Ese mismo paso actualiza **todos** sus consumidores y los lista en una línea `Consumidores:`: quien lo implementa o importa, quien solo lo reenvía (un intermediario que pasa la prop o el valor sin usarlo) y los tests, fakes y mocks que lo instancian. La lista sale de buscar en el repo el símbolo que cambia, no de memoria ni de lo que la spec ya nombra. Si no hay ninguno fuera de los archivos del paso, la línea se omite.
+- Si el archivo de memoria del proyecto fija un tope de tamaño por archivo, mide los archivos a los que un paso agrega código: si alguno quedaría por encima del tope, la extracción va en ese mismo paso, no en uno posterior.
 - Si un paso requiere más de 30–50 líneas de código, divídelo por porciones completas (un tipo, un componente), nunca en "agregar" y luego "borrar".
 - El último paso del plan **no** es "probar todo" — eso son los criterios de aceptación.
 
@@ -182,6 +184,8 @@ Un criterio que nadie puede ejecutar no es un criterio. Decir quién ejecuta cad
 - ❌ "Sin bugs." → no operativo.
 - ❌ "El lint termina sin errores." / "El diff contra la rama principal no toca X." → falla por errores previos o por commits ajenos en la rama. ✅ "El lint del proyecto no reporta errores en los archivos que toca la spec ni en sus consumidores." / "Ningún archivo del módulo de guardado importa X." El chequeo se corre sobre el proyecto entero (así aparecen los consumidores rotos), pero el criterio pasa o falla por lo que hace esta spec, no por el estado del repo ni de la rama.
 - ❌ Un `(dev)` que repite lo que ya prueba un criterio automático. Un `(dev)` evalúa lo que un test no puede: el juicio visual o responsive, el flujo real de punta a punta o un entorno externo.
+- ❌ Un `(dev)` que no dice dónde se ejecuta ni con qué datos ("abrir una unidad sin configuraciones"). ✅ Da la ruta o pantalla exacta y el usuario o dato de prueba que necesita. Si la prueba consume o cambia ese dato, dice cómo prepararlo, o se reescribe para no depender de él.
+- ❌ Un criterio que nombra la herramienta de un agente. ✅ Dice qué se comprueba ("el chequeo estático no reporta errores…"), no con qué.
 - ✅ "Presionar Esc pausa el juego y muestra el menú." → verificable, booleano.
 
 **Nunca marques una casilla de antemano.** Una spec se escribe antes de que exista el código, así que toda casilla empieza como `[ ]`. Una casilla se marca cuando alguien ejecutó esa verificación y pasó — no cuando se escribió el código que debería cumplirla.

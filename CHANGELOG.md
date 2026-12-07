@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/): un cambio que obliga a migrar specs existentes o el archivo de memoria del proyecto es **mayor**; una regla o fase nueva es **menor**; una corrección de redacción es **parche**.
 
+## [1.6.0] - 2026-12-07
+
+### Cambiado
+
+- `spec-retro`: las reglas propuestas ya no llevan origen `(retro AAAA-MM-DD: <specs>)`. Los IDs de specs de un proyecto no significan nada en la fuente compartida ni en otros repos, y engordaban archivos que se leen en cada sesión. Las specs que respaldan una propuesta se citan solo en el chat. Para no apilar reglas, la retro lee el lugar exacto donde iría el cambio y, si una regla ya cubre la causa, propone reescribirla, sin buscar marcas.
+- `spec-retro`: cada propuesta sale en dos partes: el texto para la fuente de las skills, sin nada del proyecto (librerías, rutas, archivos, herramientas), y lo específico para el archivo de memoria del proyecto.
+- `spec` (template, Sección 5): `Consumidores:` incluye a quien solo reenvía el contrato y a los tests, fakes y mocks que lo instancian, buscados por el símbolo que cambia. Las props de un componente cuentan como contrato. Dos pasos que tocan el mismo archivo y no compilan por separado son uno solo. Si el archivo de memoria fija un tope de tamaño por archivo, la extracción va en el paso que lo superaría.
+- `spec` (template, Sección 4): cada supuesto externo dice también cómo responde la dependencia ante un error, verificado con una respuesta real.
+- `spec` (template, Sección 6): dos anti-patrones nuevos: un `(dev)` sin ruta ni datos de prueba, y un criterio que nombra la herramienta de un agente.
+- `spec` (Fase 2): preguntas nuevas en Integración (por cuántos caminos se carga o refresca el dato) y en UX (qué pasa con lo que depende de un elemento deshabilitado o vacío y al revertirlo; tamaños de pantalla y contenido más largo).
+
 ## [1.5.0] - 2026-10-27
 
 ### Cambiado

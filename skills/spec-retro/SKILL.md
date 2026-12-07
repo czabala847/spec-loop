@@ -58,14 +58,18 @@ Si una entrada tiene una causa que no está en el vocabulario del template, o un
 
 **Umbral: solo se propone un cambio para una causa que aparece en 2 o más specs distintas.** Una entrada aislada se lista como "vista, sin patrón" y no genera nada. Sin ese umbral, el template crece con cada anécdota y deja de leerse.
 
-Antes de proponer, busca `\(retro [0-9]{4}-` (por la vía del bloque de arriba; con `git grep`, la ruta es la de las skills, no `specs/`) en las skills `spec` y `spec-impl` instaladas —hermanas de esta— y en el archivo de memoria del proyecto si una retro anterior ya agregó una regla para esa causa (las reglas de una retro llevan su origen, ver abajo). Si existe y la causa volvió a aparecer, **la regla no funcionó: propón reescribirla, no apilar otra al lado.**
+Antes de proponer, lee el lugar exacto donde iría el cambio (la sección del template, la categoría de la Fase 2, el paso de `spec-impl`) en las skills instaladas —hermanas de esta— y, si aplica, en el archivo de memoria del proyecto. Si una regla de ahí ya cubre esa causa y la causa volvió a aparecer, **la regla no funcionó: propón reescribirla, no apilar otra al lado.**
 
 Cada propuesta lleva:
 
-- La causa y las entradas que la motivan, citadas por nombre de archivo.
+- La causa y las entradas que la motivan, citadas por nombre de archivo. Esas citas son la evidencia para el dev y se quedan en el chat: **el texto nuevo no lleva origen** (ni specs, ni fecha de la retro).
 - El archivo y el lugar exacto: `template.md` (una sección), las categorías o preguntas de la Fase 2 de `spec/SKILL.md`, los umbrales del control de tamaño, o `spec-impl/SKILL.md`.
 - El texto nuevo o el diff, en concreto. No "mejorar las preguntas de datos": la pregunta que se agrega.
-- El origen al final del texto nuevo: `(retro AAAA-MM-DD: 20261002-foo, 20261009-bar)`.
+- **El texto separado en dos partes:**
+  - **Para la fuente de las skills:** sin nada de este proyecto. Ni librerías, frameworks, rutas, nombres de archivo, herramientas de un agente ni convenciones del repo. Si la regla solo se puede escribir con un detalle del proyecto, que lea ese detalle del archivo de memoria ("si el archivo de memoria fija un tope de…").
+  - **Para el archivo de memoria del proyecto:** lo específico de este repo, si queda algo.
+
+  Si una propuesta solo tiene la parte del proyecto, dilo: no va a la fuente.
 
 Para `spec-impl` como causa, el cambio va a `spec-impl/SKILL.md`, no a la spec ni al template.
 
