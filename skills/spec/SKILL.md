@@ -120,9 +120,9 @@ Haz preguntas en bloques de 3 a 5 a la vez (no una sola pregunta seguida de otra
 
 - **Alcance:** ¿Qué entra y qué NO? ¿Qué partes de la feature se difieren a otra spec?
 - **Datos:** ¿Qué estructuras nuevas se introducen? ¿Cómo se llaman? ¿Dónde viven?
-- **Integración:** ¿Esta feature depende de specs previas? ¿Modifica algo existente o solo agrega?
+- **Integración:** ¿Esta feature depende de specs previas? ¿Modifica algo existente o solo agrega? ¿Por cuántos caminos se carga o se refresca el dato que cambia (carga inicial, refresco, otra pantalla u otro módulo que lo lee)?
 - **Persistencia:** ¿Se guarda algo entre sesiones? ¿Dónde? ¿Con qué versionado?
-- **UX y estados:** ¿Cómo se ve cuando funciona? ¿Cómo se ve cuando falla? ¿Hay estados intermedios?
+- **UX y estados:** ¿Cómo se ve cuando funciona? ¿Cómo se ve cuando falla? ¿Hay estados intermedios? Si un elemento se deshabilita, se vacía o falla, ¿qué pasa con lo que depende de él, y qué pasa al revertirlo? ¿En qué tamaños de pantalla se usa y cuál es el contenido más largo que tiene que caber?
 - **Riesgos:** ¿Qué puede romper esto? ¿Qué pasa en el caso degradado?
 - **Decisiones cerradas:** ¿Hay alguna decisión que el usuario ya tomó y no quiere reabrir?
 
